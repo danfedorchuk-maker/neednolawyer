@@ -1,0 +1,7 @@
+{
+  "name": "neednolawyer",
+  "version": "1.0.0",
+  "description": "NeedNoLawyer — Separation agreements without the bill",
+  "private": true,
+  "engines": { "node": ">=18" }
+}

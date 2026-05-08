@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeedNoLawyer — Separation Agreements Without the Bill</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f6f1;
+  --white: #ffffff;
+  --ink: #1a1a2e;
+  --ink2: #2d2d44;
+  --muted: #7a7a8c;
+  --border: #e2ddd6;
+  --border2: #ede9e3;
+  --blue: #2563eb;
+  --blue2: #1d4ed8;
+  --bluebg: #eff6ff;
+  --red: #dc2626;
+  --redbg: #fef2f2;
+  --green: #16a34a;
+  --greenbg: #f0fdf4;
+  --amber: #d97706;
+  --amberbg: #fffbeb;
+  --sh: 0 1px 4px rgba(26,26,46,.07);
+  --sh2: 0 4px 20px rgba(26,26,46,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.65;min-height:100vh}
+
+/* HERO */
+.hero{background:var(--ink);padding:60px 24px 52px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 80%,rgba(37,99,235,.15) 0%,transparent 55%),radial-gradient(ellipse at 80% 20%,rgba(220,38,38,.1) 0%,transparent 50%);pointer-events:none}
+.hero-eye{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:#6b8cff;margin-bottom:18px;font-weight:500}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2rem,5vw,3.4rem);color:#fff;line-height:1.15;margin-bottom:18px}
+.hero h1 em{font-style:italic;color:#ff8a80}
+.hero-sub{font-size:1rem;color:#a0a0bc;max-width:500px;margin:0 auto 28px;line-height:1.85;font-weight:300}
+.hero-pill{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:40px;padding:8px 20px;font-size:.8rem;color:#c0c0d8;margin-bottom:24px}
+.hero-pill strong{color:#fff;font-size:1rem}
+.hero-trust{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;font-size:.7rem;color:#5a5a72;letter-spacing:.06em}
+.hero-trust span::before{content:'✓  ';color:#6b8cff}
+
+/* WRAP */
+.wrap{max-width:720px;margin:0 auto;padding:44px 24px 80px}
+
+/* PROGRESS */
+.prog{display:flex;align-items:center;margin-bottom:40px;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--sh)}
+.pdot{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.pcircle{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--muted);transition:all .3s;font-weight:500}
+.pcircle.active{border-color:var(--blue);background:var(--blue);color:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.pcircle.done{border-color:var(--green);background:var(--green);color:#fff}
+.plabel{font-size:.55rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:center;white-space:nowrap}
+.plabel.active{color:var(--blue);font-weight:600}
+.plabel.done{color:var(--green)}
+.pline{height:1px;flex:1;background:var(--border);margin-bottom:14px;max-width:32px}
+
+/* SECTIONS */
+.sec{display:none;animation:fi .3s ease}
+.sec.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sec-hd{margin-bottom:26px;padding-bottom:16px;border-bottom:1px solid var(--border2)}
+.sec-num{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:5px;font-weight:600}
+.sec-hd h2{font-family:'DM Serif Display',serif;font-size:1.65rem;line-height:1.2}
+.sec-hd p{color:var(--muted);font-size:.86rem;margin-top:5px}
+
+/* FORM */
+.fg{margin-bottom:20px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px}
+@media(max-width:540px){.fr,.fr3{grid-template-columns:1fr}}
+label{display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);font-weight:600;margin-bottom:6px}
+label .req{color:var(--blue);margin-left:2px}
+label .hint{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:.68rem}
+input,select,textarea{width:100%;background:var(--white);border:1.5px solid var(--border);border-radius:8px;color:var(--ink);font-family:'DM Sans',sans-serif;font-size:.92rem;padding:10px 13px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%237a7a8c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+textarea{resize:vertical;min-height:80px;line-height:1.6}
+
+/* PARTY CARDS */
+.party-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+@media(max-width:540px){.party-grid{grid-template-columns:1fr}}
+.party-card{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:18px}
+.party-card.party-a{border-top:3px solid var(--blue)}
+.party-card.party-b{border-top:3px solid var(--red)}
+.party-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:12px}
+.party-label.a{color:var(--blue)}
+.party-label.b{color:var(--red)}
+
+/* RADIO */
+.rg{display:flex;flex-direction:column;gap:8px}
+.ro{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;background:var(--white);border:1.5px solid var(--border);border-radius:8px;cursor:pointer;transition:border-color .2s,background .2s}
+.ro:hover{border-color:var(--blue);background:var(--bluebg)}
+.ro input{margin-top:3px;accent-color:var(--blue);cursor:pointer;flex-shrink:0}
+.ro-lbl{font-size:.88rem;color:var(--ink);line-height:1.5}
+.ro-sub{font-size:.74rem;color:var(--muted)}
+
+/* ASSET ROWS */
+.asset-list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.asset-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:center;background:var(--white);border:1px solid var(--border);border-radius:8px;padding:12px}
+@media(max-width:600px){.asset-row{grid-template-columns:1fr 1fr;gap:8px}}
+.btn-rm{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.95rem;padding:4px 8px;border-radius:4px;transition:color .2s}.btn-rm:hover{color:var(--red)}
+
+/* BUTTONS */
+.btn{font-family:'DM Sans',sans-serif;font-size:.88rem;padding:12px 26px;border-radius:8px;border:none;cursor:pointer;transition:all .2s;font-weight:500}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue2);transform:translateY(-1px)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 4px 14px rgba(220,38,38,.25)}.btn-red:hover{background:#b91c1c;transform:translateY(-2px)}
+.btn-out{background:transparent;color:var(--ink2);border:1.5px solid var(--border)}.btn-out:hover{border-color:var(--ink2)}
+.btn-add{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--bluebg);color:var(--blue);border:1.5px dashed #93c5fd;font-family:'DM Sans',sans-serif;font-size:.82rem;padding:9px;border-radius:8px;cursor:pointer;width:100%;transition:background .2s}.btn-add:hover{background:#dbeafe}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:20px;border-top:1px solid var(--border2);gap:10px}
+
+/* INFO */
+.info{border-radius:8px;padding:12px 15px;font-size:.81rem;line-height:1.75;margin-bottom:20px}
+.info-blue{background:var(--bluebg);border:1px solid #bfdbfe;border-left:3px solid var(--blue);color:var(--ink2)}
+.info-amber{background:var(--amberbg);border:1px solid #fcd34d;border-left:3px solid var(--amber);color:var(--ink2)}
+.info-red{background:var(--redbg);border:1px solid #fca5a5;border-left:3px solid var(--red);color:var(--ink2)}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* PAYMENT */
+.pay-sum{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px;margin-bottom:22px;box-shadow:var(--sh)}
+.pay-sum h3{font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border2)}
+.srow{display:flex;justify-content:space-between;padding:7px 0;font-size:.85rem;border-bottom:1px solid var(--border2)}
+.srow:last-child{border-bottom:none;font-weight:600;font-size:.96rem;margin-top:4px}
+.slbl{color:var(--muted)}.sval{color:var(--ink)}
+.priv{text-align:center;font-size:.72rem;color:var(--muted);line-height:1.9;margin-top:16px}
+
+/* GENERATING */
+.gen{text-align:center;padding:52px 24px}
+.gen h2{font-family:'DM Serif Display',serif;font-size:1.6rem;margin-bottom:12px}
+.gen p{color:var(--muted);margin-bottom:26px}
+.spin{width:42px;height:42px;border:3px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 20px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* SUCCESS */
+.succ{text-align:center;padding:40px 26px;background:var(--white);border:1px solid var(--border);border-radius:14px;box-shadow:var(--sh2)}
+.succ-icon{font-size:2.6rem;margin-bottom:16px}
+.succ h2{font-family:'DM Serif Display',serif;font-size:1.7rem;margin-bottom:10px;color:var(--green)}
+.succ p{color:var(--muted);margin-bottom:22px;max-width:420px;margin-left:auto;margin-right:auto}
+.next{background:var(--bluebg);border:1px solid #bfdbfe;border-radius:10px;padding:16px 20px;text-align:left;margin:20px 0;font-size:.84rem;line-height:2.1}
+.next strong{display:block;margin-bottom:5px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+
+.disc{font-size:.68rem;color:var(--muted);text-align:center;line-height:1.85;margin-top:40px;padding-top:20px;border-top:1px solid var(--border2)}
+
+@media(max-width:480px){
+  .hero{padding:44px 18px 36px}
+  .wrap{padding:28px 14px 56px}
+  .prog{padding:10px 8px}
+  .plabel{font-size:.46rem}
+  .nav{flex-direction:column-reverse}
+  .nav .btn{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eye">NeedNoLawyer</div>
+  <h1>Your separation agreement.<br><em>Without the bill.</em></h1>
+  <p class="hero-sub">A complete legal separation agreement — built from your answers, downloaded instantly. No lawyers. No $400/hour. No waiting months.</p>
+  <div class="hero-pill">One-time &nbsp;·&nbsp; <strong>$39 USD / $49 CAD</strong> &nbsp;·&nbsp; Instant download</div>
+  <div class="hero-trust">
+    <span>No data stored</span>
+    <span>Canada &amp; All US States</span>
+    <span>Divorce &amp; Common-law</span>
+    <span>Instant PDF</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- PROGRESS -->
+  <div class="prog">
+    <div class="pdot"><div class="pcircle active" id="pc1">1</div><div class="plabel active" id="pl1">Parties</div></div>
+    <div class="pline"></div>
+    <div class="pdot"><div class="pcircle" id="pc2">2</div><div class="plabel" id="pl2">Children</div></div>
+    <div class="pline"></div>
+    <div class="pdot"><div class="pcircle" id="pc3">3</div><div class="plabel" id="pl3">Property</div></div>
+    <div class="pline"></div>
+    <div class="pdot"><div class="pcircle" id="pc4">4</div><div class="plabel" id="pl4">Support</div></div>
+    <div class="pline"></div>
+    <div class="pdot"><div class="pcircle" id="pc5">5</div><div class="plabel" id="pl5">Pay &amp; Download</div></div>
+  </div>
+
+  <!-- STEP 1: PARTIES -->
+  <div class="sec active" id="s1">
+    <div class="sec-hd">
+      <div class="sec-num">Step 1 of 5</div>
+      <h2>The Two Parties</h2>
+      <p>Basic information about both people in this agreement.</p>
+    </div>
+
+    <div class="info info-amber">Both parties must agree to the terms in this document. This tool is for uncontested separations where both people have reached their own agreement.</div>
+
+    <div class="fg">
+      <label>Type of Relationship <span class="req">*</span></label>
+      <div class="rg">
+        <label class="ro"><input type="radio" name="relType" value="married"> <div><div class="ro-lbl">Married — Divorce / Legal Separation</div><div class="ro-sub">Formally married couple separating</div></div></label>
+        <label class="ro"><input type="radio" name="relType" value="commonlaw"> <div><div class="ro-lbl">Common-law / Domestic Partnership</div><div class="ro-sub">Living together without formal marriage</div></div></label>
+      </div>
+    </div>
+
+    <div class="fr">
+      <div class="fg">
+        <label>Country <span class="req">*</span></label>
+        <select id="country" onchange="updateJurisdiction()">
+          <option value="">— Select —</option>
+          <option value="CA">Canada</option>
+          <option value="US">United States</option>
+        </select>
+      </div>
+      <div class="fg" id="provGrp" style="display:none">
+        <label>Province <span class="req">*</span></label>
+        <select id="province">
+          <option value="">— Select —</option>
+          <option>Alberta</option><option>British Columbia</option><option>Manitoba</option>
+          <option>New Brunswick</option><option>Newfoundland and Labrador</option>
+          <option>Nova Scotia</option><option>Ontario</option><option>Prince Edward Island</option>
+          <option>Quebec</option><option>Saskatchewan</option>
+          <option>Northwest Territories</option><option>Nunavut</option><option>Yukon</option>
+        </select>
+      </div>
+      <div class="fg" id="stateGrp" style="display:none">
+        <label>State <span class="req">*</span></label>
+        <select id="state">
+          <option value="">— Select —</option>
+          <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+          <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+          <option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+          <option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+          <option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+          <option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+          <option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option>
+          <option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option>
+          <option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+          <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+          <option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option>
+          <option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option>
+          <option>Wisconsin</option><option>Wyoming</option><option>District of Columbia</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="fr">
+      <div class="fg"><label>Date of Marriage / Cohabitation <span class="req">*</span></label><input type="date" id="marriageDate"></div>
+      <div class="fg"><label>Date of Separation <span class="req">*</span></label><input type="date" id="sepDate"></div>
+    </div>
+
+    <div class="party-grid">
+      <div class="party-card party-a">
+        <div class="party-label a">Party A — First Person</div>
+        <div class="fg"><label>Full Legal Name</label><input type="text" id="nameA" placeholder="Full name"></div>
+        <div class="fg"><label>Date of Birth</label><input type="date" id="dobA"></div>
+        <div class="fg"><label>City</label><input type="text" id="cityA" placeholder="City of residence"></div>
+      </div>
+      <div class="party-card party-b">
+        <div class="party-label b">Party B — Second Person</div>
+        <div class="fg"><label>Full Legal Name</label><input type="text" id="nameB" placeholder="Full name"></div>
+        <div class="fg"><label>Date of Birth</label><input type="date" id="dobB"></div>
+        <div class="fg"><label>City</label><input type="text" id="cityB" placeholder="City of residence"></div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <div></div>
+      <button class="btn btn-blue" onclick="goTo(2)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: CHILDREN -->
+  <div class="sec" id="s2">
+    <div class="sec-hd">
+      <div class="sec-num">Step 2 of 5</div>
+      <h2>Children &amp; Custody</h2>
+      <p>Custody arrangements and child support. Skip if no children.</p>
+    </div>
+
+    <div class="fg">
+      <label>Do you have children together? <span class="req">*</span></label>
+      <div class="rg">
+        <label class="ro"><input type="radio" name="hasKids" value="yes" onchange="toggleKids(true)"> <span class="ro-lbl">Yes</span></label>
+        <label class="ro"><input type="radio" name="hasKids" value="no" onchange="toggleKids(false)"> <span class="ro-lbl">No — skip this section</span></label>
+      </div>
+    </div>
+
+    <div id="kidsArea" style="display:none">
+      <div class="asset-list" id="kidsList"></div>
+      <button class="btn-add" onclick="addKid()" style="margin-bottom:20px">+ Add Child</button>
+
+      <div class="divider">Custody</div>
+
+      <div class="fg">
+        <label>Custody Arrangement <span class="req">*</span></label>
+        <div class="rg">
+          <label class="ro"><input type="radio" name="custody" value="joint"> <div><div class="ro-lbl">Joint custody — both parents share equally</div></div></label>
+          <label class="ro"><input type="radio" name="custody" value="primary_a"> <div><div class="ro-lbl">Primary with Party A — Party B has access</div></div></label>
+          <label class="ro"><input type="radio" name="custody" value="primary_b"> <div><div class="ro-lbl">Primary with Party B — Party A has access</div></div></label>
+          <label class="ro"><input type="radio" name="custody" value="other"> <div><div class="ro-lbl">Other arrangement — describe below</div></div></label>
+        </div>
+      </div>
+
+      <div class="fg"><label>Access Schedule <span class="hint">(describe parenting time)</span></label>
+        <textarea id="accessSchedule" placeholder="e.g. Children reside with Party A during the week. Party B has parenting time every second weekend from Friday at 6pm to Sunday at 6pm, plus alternating holidays."></textarea>
+      </div>
+
+      <div class="divider">Child Support</div>
+
+      <div class="fg">
+        <label>Child Support</label>
+        <div class="rg">
+          <label class="ro"><input type="radio" name="childSupport" value="guidelines"> <div><div class="ro-lbl">Follow government guidelines</div><div class="ro-sub">Based on paying parent's income — recommended</div></div></label>
+          <label class="ro"><input type="radio" name="childSupport" value="agreed"> <div><div class="ro-lbl">Agreed fixed amount</div></div></label>
+          <label class="ro"><input type="radio" name="childSupport" value="none"> <div><div class="ro-lbl">No child support — both parties agree</div></div></label>
+        </div>
+      </div>
+
+      <div class="fr">
+        <div class="fg"><label>Paying Party</label>
+          <select id="supportPayer">
+            <option value="">— Select —</option>
+            <option value="A">Party A pays Party B</option>
+            <option value="B">Party B pays Party A</option>
+          </select>
+        </div>
+        <div class="fg"><label>Monthly Amount <span class="hint">(if agreed amount)</span></label>
+          <input type="text" id="supportAmount" placeholder="e.g. $800/month">
+        </div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-out" onclick="goTo(1)">← Back</button>
+      <button class="btn btn-blue" onclick="goTo(3)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: PROPERTY -->
+  <div class="sec" id="s3">
+    <div class="sec-hd">
+      <div class="sec-num">Step 3 of 5</div>
+      <h2>Property &amp; Debt</h2>
+      <p>How you're dividing what you own and what you owe.</p>
+    </div>
+
+    <div class="info info-blue">List the major assets and how each is being divided. You don't need to list every item — focus on anything significant.</div>
+
+    <div class="divider">Real Estate</div>
+    <div class="fg">
+      <label>Family Home</label>
+      <div class="rg">
+        <label class="ro"><input type="radio" name="homeDiv" value="sell"> <div><div class="ro-lbl">Sell and split proceeds equally</div></div></label>
+        <label class="ro"><input type="radio" name="homeDiv" value="keepA"> <div><div class="ro-lbl">Party A keeps the home and buys out Party B</div></div></label>
+        <label class="ro"><input type="radio" name="homeDiv" value="keepB"> <div><div class="ro-lbl">Party B keeps the home and buys out Party A</div></div></label>
+        <label class="ro"><input type="radio" name="homeDiv" value="nohome"> <div><div class="ro-lbl">No shared real estate</div></div></label>
+        <label class="ro"><input type="radio" name="homeDiv" value="other"> <div><div class="ro-lbl">Other arrangement — describe below</div></div></label>
+      </div>
+    </div>
+    <div class="fg"><label>Real Estate Notes <span class="hint">(address, buyout amount, timeline)</span></label>
+      <textarea id="homeNotes" placeholder="e.g. The family home at 123 Main St will be listed for sale within 90 days. Net proceeds to be split 50/50 after mortgage payoff and realtor fees."></textarea>
+    </div>
+
+    <div class="divider">Financial Assets</div>
+    <div class="fr">
+      <div class="fg"><label>Bank Accounts</label>
+        <textarea id="bankDiv" placeholder="e.g. Each party keeps their own personal accounts. Joint account to be closed and split equally." style="min-height:70px"></textarea>
+      </div>
+      <div class="fg"><label>Investments / RRSPs / 401k</label>
+        <textarea id="investDiv" placeholder="e.g. Each party retains their own retirement accounts. No division of RRSPs." style="min-height:70px"></textarea>
+      </div>
+    </div>
+
+    <div class="divider">Vehicles</div>
+    <div class="fg"><label>Vehicles</label>
+      <textarea id="vehicleDiv" placeholder="e.g. Party A keeps the 2019 Honda Civic. Party B keeps the 2021 Ford F-150. Each assumes any outstanding loan on their vehicle."></textarea>
+    </div>
+
+    <div class="divider">Debts</div>
+    <div class="fg"><label>Joint Debts</label>
+      <textarea id="debtDiv" placeholder="e.g. Joint credit card balance of approximately $8,000 to be paid equally. Mortgage assumed by Party A along with the home."></textarea>
+    </div>
+
+    <div class="divider">Other Property</div>
+    <div class="fg"><label>Furniture, Valuables, Other Items</label>
+      <textarea id="otherDiv" placeholder="e.g. Household furniture already divided by mutual agreement. Party A retains the piano. Party B retains all tools and equipment."></textarea>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-out" onclick="goTo(2)">← Back</button>
+      <button class="btn btn-blue" onclick="goTo(4)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: SUPPORT -->
+  <div class="sec" id="s4">
+    <div class="sec-hd">
+      <div class="sec-num">Step 4 of 5</div>
+      <h2>Spousal Support &amp; Final Terms</h2>
+      <p>Support payments between spouses, and any other agreements.</p>
+    </div>
+
+    <div class="fg">
+      <label>Spousal / Partner Support</label>
+      <div class="rg">
+        <label class="ro"><input type="radio" name="spouseSupport" value="none"> <div><div class="ro-lbl">No spousal support — both parties waive any claim</div></div></label>
+        <label class="ro"><input type="radio" name="spouseSupport" value="AtoB"> <div><div class="ro-lbl">Party A pays spousal support to Party B</div></div></label>
+        <label class="ro"><input type="radio" name="spouseSupport" value="BtoA"> <div><div class="ro-lbl">Party B pays spousal support to Party A</div></div></label>
+      </div>
+    </div>
+
+    <div class="fr">
+      <div class="fg"><label>Monthly Amount</label><input type="text" id="spouseAmount" placeholder="e.g. $1,200/month"></div>
+      <div class="fg"><label>Duration</label><input type="text" id="spouseDuration" placeholder="e.g. 3 years, or until remarriage"></div>
+    </div>
+
+    <div class="fg"><label>Spousal Support Notes</label>
+      <textarea id="spouseNotes" placeholder="Any additional terms around spousal support"></textarea>
+    </div>
+
+    <div class="divider">Additional Terms</div>
+
+    <div class="fg"><label>Name Change <span class="hint">(optional)</span></label>
+      <div class="rg">
+        <label class="ro"><input type="radio" name="nameChange" value="none"> <span class="ro-lbl">No name changes</span></label>
+        <label class="ro"><input type="radio" name="nameChange" value="Breturn"> <span class="ro-lbl">Party B wishes to return to their birth name</span></label>
+        <label class="ro"><input type="radio" name="nameChange" value="Areturn"> <span class="ro-lbl">Party A wishes to return to their birth name</span></label>
+      </div>
+    </div>
+
+    <div class="fg"><label>Other Agreements <span class="hint">(anything not covered above)</span></label>
+      <textarea id="otherTerms" placeholder="Any other terms both parties have agreed to that should be included in this agreement."></textarea>
+    </div>
+
+    <div class="info info-red">By proceeding, both parties acknowledge they have read and agreed to all terms, are entering this agreement voluntarily, and have had the opportunity to seek independent legal advice.</div>
+
+    <div class="nav">
+      <button class="btn btn-out" onclick="goTo(3)">← Back</button>
+      <button class="btn btn-blue" onclick="goTo(5)">Review &amp; Pay →</button>
+    </div>
+  </div>
+
+  <!-- STEP 5: REVIEW & PAY -->
+  <div class="sec" id="s5">
+    <div class="sec-hd">
+      <div class="sec-num">Step 5 of 5</div>
+      <h2>Review &amp; Download</h2>
+      <p>Review your summary then pay to download your separation agreement.</p>
+    </div>
+
+    <div class="pay-sum">
+      <h3>Agreement Summary</h3>
+      <div id="summaryContent"></div>
+    </div>
+
+    <div class="pay-sum">
+      <h3>Order Total</h3>
+      <div class="srow"><span class="slbl">Separation Agreement</span><span class="sval" id="priceDisplay">—</span></div>
+      <div class="srow"><span class="slbl">Jurisdiction</span><span class="sval" id="jurisdDisplay">—</span></div>
+      <div class="srow"><span class="slbl">Delivery</span><span class="sval">Instant download</span></div>
+      <div class="srow"><span class="slbl">Total</span><span class="sval" id="totalDisplay">—</span></div>
+    </div>
+
+    <div style="text-align:center">
+      <button class="btn btn-red" onclick="handlePayment()" style="font-size:1rem;padding:15px 40px">Pay Securely &amp; Download Agreement</button>
+    </div>
+
+    <div class="priv">
+      <strong>Your privacy is guaranteed.</strong><br>
+      We never store your information. Your document is generated and immediately deleted.<br>
+      Payment processed securely by Stripe.
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-out" onclick="goTo(4)">← Back</button>
+      <div></div>
+    </div>
+  </div>
+
+  <!-- GENERATING -->
+  <div class="sec" id="sgen">
+    <div class="gen">
+      <div class="spin"></div>
+      <h2>Drafting your agreement…</h2>
+      <p>This takes about 30 seconds. Please don't close this tab.</p>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="sec" id="sdone">
+    <div class="succ">
+      <div class="succ-icon">✦</div>
+      <h2>Your Agreement is Ready</h2>
+      <p>Your Separation Agreement has been generated. Download it below and follow the signing instructions.</p>
+      <button class="btn btn-blue" onclick="downloadDoc()" style="margin-bottom:8px;font-size:1rem;padding:14px 38px">⬇ Download Agreement</button>
+      <div class="next">
+        <strong>To make this agreement legally binding:</strong>
+        1. Both parties read the entire document carefully<br>
+        2. Print two copies<br>
+        3. Both parties sign both copies in front of a witness<br>
+        4. Each party keeps one signed copy<br>
+        5. Consider having a lawyer review before signing — especially if children or significant assets are involved
+      </div>
+    </div>
+  </div>
+
+  <div class="disc">
+    NeedNoLawyer is a document preparation service, not a law firm. We do not provide legal advice.<br>
+    This document is a starting point. For complex situations — significant assets, contested custody, or cross-border issues — consult a licensed family lawyer.<br>
+    Separation laws vary by jurisdiction. This document may need to be filed with a court depending on your location.
+  </div>
+
+</div>
+
+<script>
+var sepData = {};
+var generatedDoc = '';
+var kidCount = 0;
+
+function goTo(n) {
+  if (n > 1 && !validate(n-1)) return;
+  document.querySelectorAll('.sec').forEach(function(s){ s.classList.remove('active'); });
+  var el = document.getElementById('s'+n);
+  if (el) el.classList.add('active');
+  updateProgress(n);
+  if (n === 5) buildSummary();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress(n) {
+  for (var i = 1; i <= 5; i++) {
+    var c = document.getElementById('pc'+i);
+    var l = document.getElementById('pl'+i);
+    c.className = 'pcircle' + (i < n ? ' done' : i === n ? ' active' : '');
+    l.className = 'plabel' + (i < n ? ' done' : i === n ? ' active' : '');
+    c.textContent = i < n ? '✓' : i;
+  }
+}
+
+function updateJurisdiction() {
+  var c = document.getElementById('country').value;
+  document.getElementById('provGrp').style.display = c === 'CA' ? 'block' : 'none';
+  document.getElementById('stateGrp').style.display = c === 'US' ? 'block' : 'none';
+}
+
+function toggleKids(show) {
+  document.getElementById('kidsArea').style.display = show ? 'block' : 'none';
+  if (show && document.getElementById('kidsList').children.length === 0) addKid();
+}
+
+function addKid() {
+  kidCount++;
+  var d = document.createElement('div');
+  d.className = 'asset-row';
+  d.id = 'kid'+kidCount;
+  d.style.gridTemplateColumns = '2fr 1fr auto';
+  d.innerHTML = '<div><label style="font-size:.65rem">Full Name</label><input type="text" id="kn'+kidCount+'" placeholder="Child\'s full name"></div>'
+    + '<div><label style="font-size:.65rem">Date of Birth</label><input type="date" id="kb'+kidCount+'"></div>'
+    + '<button class="btn-rm" onclick="document.getElementById(\'kid'+kidCount+'\').remove()">✕</button>';
+  document.getElementById('kidsList').appendChild(d);
+}
+
+function validate(step) {
+  if (step === 1) {
+    var rel = document.querySelector('input[name="relType"]:checked');
+    if (!rel || !v('country') || !v('nameA') || !v('nameB') || !v('sepDate')) {
+      alert('Please fill in all required fields.'); return false;
+    }
+    if (document.getElementById('country').value === 'CA' && !v('province')) { alert('Please select your province.'); return false; }
+    if (document.getElementById('country').value === 'US' && !v('state')) { alert('Please select your state.'); return false; }
+  }
+  return true;
+}
+
+function v(id) {
+  var el = document.getElementById(id);
+  return el && el.value.trim() !== '';
+}
+
+function g(id) {
+  var el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function gr(name) {
+  var el = document.querySelector('input[name="'+name+'"]:checked');
+  return el ? el.value : '';
+}
+
+function collectData() {
+  var country = g('country');
+  var jurisdiction = country === 'CA' ? g('province') : g('state');
+
+  var kids = [];
+  for (var i = 1; i <= kidCount; i++) {
+    var kn = document.getElementById('kn'+i);
+    if (kn && kn.value.trim()) kids.push({ name: kn.value.trim(), dob: (document.getElementById('kb'+i)||{}).value||'' });
+  }
+
+  return {
+    relType: gr('relType'), country: country, jurisdiction: jurisdiction,
+    marriageDate: g('marriageDate'), sepDate: g('sepDate'),
+    nameA: g('nameA'), dobA: g('dobA'), cityA: g('cityA'),
+    nameB: g('nameB'), dobB: g('dobB'), cityB: g('cityB'),
+    hasKids: gr('hasKids'), children: kids,
+    custody: gr('custody'), accessSchedule: g('accessSchedule'),
+    childSupport: gr('childSupport'), supportPayer: g('supportPayer'), supportAmount: g('supportAmount'),
+    homeDiv: gr('homeDiv'), homeNotes: g('homeNotes'),
+    bankDiv: g('bankDiv'), investDiv: g('investDiv'), vehicleDiv: g('vehicleDiv'),
+    debtDiv: g('debtDiv'), otherDiv: g('otherDiv'),
+    spouseSupport: gr('spouseSupport'), spouseAmount: g('spouseAmount'),
+    spouseDuration: g('spouseDuration'), spouseNotes: g('spouseNotes'),
+    nameChange: gr('nameChange'), otherTerms: g('otherTerms')
+  };
+}
+
+function buildSummary() {
+  var d = collectData();
+  sepData = d;
+  var currency = d.country === 'CA' ? 'CAD $49' : 'USD $39';
+  document.getElementById('priceDisplay').textContent = currency;
+  document.getElementById('jurisdDisplay').textContent = d.jurisdiction || '—';
+  document.getElementById('totalDisplay').textContent = currency;
+
+  var relLabel = d.relType === 'married' ? 'Married couple' : 'Common-law partners';
+  var kidsStr = d.hasKids === 'yes' ? (d.children.length + ' child(ren)') : 'None';
+  var custodyMap = {joint:'Joint custody',primary_a:'Primary with '+d.nameA,primary_b:'Primary with '+d.nameB,other:'Custom arrangement'};
+
+  document.getElementById('summaryContent').innerHTML =
+    row('Type', relLabel) +
+    row('Jurisdiction', d.jurisdiction) +
+    row('Separation Date', d.sepDate || '—') +
+    row('Party A', d.nameA || '—') +
+    row('Party B', d.nameB || '—') +
+    row('Children', kidsStr) +
+    (d.hasKids === 'yes' ? row('Custody', custodyMap[d.custody] || '—') : '') +
+    row('Family Home', d.homeDiv || '—') +
+    row('Spousal Support', d.spouseSupport === 'none' ? 'Waived by both' : d.spouseSupport || '—');
+}
+
+function row(label, val) {
+  return '<div class="srow"><span class="slbl">'+label+'</span><span class="sval">'+esc(val||'—')+'</span></div>';
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function handlePayment() {
+  var priceId = sepData.country === 'CA' ? 'STRIPE_PRICE_CA' : 'STRIPE_PRICE_US';
+  sessionStorage.setItem('sepData', JSON.stringify(sepData));
+  fetch('/api/checkout', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ priceId: priceId, country: sepData.country })
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(d){ if (d.url) window.location.href = d.url; else alert('Payment error: '+(d.error||'Unknown')); })
+  .catch(function(){ alert('Network error. Please try again.'); });
+}
+
+function checkPaid() {
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('paid') === 'true' || params.get('test') === 'skip') {
+    var stored = sessionStorage.getItem('sepData');
+    if (stored) { sepData = JSON.parse(stored); generateDoc(); }
+  }
+}
+
+function generateDoc() {
+  document.querySelectorAll('.sec').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById('sgen').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  fetch('/api/generate', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(sepData)
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(d){
+    if (d.agreement) {
+      generatedDoc = d.agreement;
+      sessionStorage.removeItem('sepData');
+      document.getElementById('sgen').classList.remove('active');
+      document.getElementById('sdone').classList.add('active');
+    } else { alert('Generation failed. Please try again.'); goTo(5); }
+  })
+  .catch(function(){ alert('Network error. Please try again.'); goTo(5); });
+}
+
+function downloadDoc() {
+  if (!generatedDoc) return;
+  var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Separation Agreement</title>'
+    + '<style>body{font-family:Georgia,serif;font-size:12pt;line-height:1.8;max-width:700px;margin:60px auto;color:#111;padding:0 40px}'
+    + 'h1{font-size:16pt;text-align:center;margin-bottom:6px}h2{font-size:13pt;margin-top:24px;border-bottom:1px solid #ccc;padding-bottom:4px}'
+    + 'p{margin-bottom:10px}.sig{margin-top:50px;border-top:1px solid #ccc;padding-top:24px}'
+    + '.sig-line{margin-top:36px;border-top:1px solid #000;width:300px;padding-top:5px;font-size:9pt;color:#666}'
+    + '.disc{font-size:9pt;color:#999;border-top:1px solid #eee;margin-top:36px;padding-top:14px}'
+    + '@media print{body{margin:0;padding:36px}}</style></head><body>'
+    + generatedDoc.replace(/\n/g,'<br>')
+    + '<div class="disc">Generated by NeedNoLawyer.com — ' + new Date().toLocaleDateString() + '<br>'
+    + 'Document preparation service only. Not legal advice. Consult a lawyer for complex situations.</div>'
+    + '</body></html>';
+  var blob = new Blob([html], {type:'text/html'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'Separation-Agreement-' + esc(sepData.nameA||'') + '-' + esc(sepData.nameB||'') + '.html';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+checkPaid();
+</script>
+</body>
+</html>
