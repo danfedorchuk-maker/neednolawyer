@@ -76,7 +76,7 @@ Use formal legal language appropriate for ${d.jurisdiction}. Be thorough and spe
       method: 'POST',
       headers: { 'Authorization': `Bearer ${groqKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: 'openai/gpt-oss-120b',
         max_tokens: 4000,
         temperature: 0.2,
         messages: [
